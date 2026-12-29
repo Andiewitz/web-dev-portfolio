@@ -15,6 +15,7 @@ import {
   type Variants,
 } from "framer-motion";
 import { Menu, X, Github, Linkedin, Twitter, Rss, Mail } from "lucide-react";
+import ProjectInquiry from "@/components/ProjectInquiry";
 import Wordmark from "@/components/Wordmark";
 import CodeFlowBackground from "@/components/CodeFlowBackground";
 import kemetImg from "@/assets/Kemet.webp";
@@ -46,8 +47,8 @@ const projects: Project[] = [
   {
     title: "Kemet",
     titleFont: "'Bricolage Grotesque', system-ui, sans-serif",
-    description: "A tour operator selling Egypt trips needed the landscape to carry the page and the booking to stay in reach. Full-bleed photography, clear tour routes, and one Book now button start the enquiry.",
-    outcome: "More tour enquiries",
+    description: "Independent Egypt tour website concept with full-bleed photography, clear tour routes and a prominent booking enquiry button.",
+    outcome: "Demo · tour enquiry flow",
     cta: "View live site",
     href: "https://kemet-website-henna.vercel.app/",
     date: "2026",
@@ -58,8 +59,8 @@ const projects: Project[] = [
   {
     title: "Fernway",
     titleFont: "'Geomini', system-ui, sans-serif",
-    description: "A product analytics tool needed to explain account risk without a sales call. The page names the problem first, then shows the live workspace, so the product can be judged before signing up.",
-    outcome: "More signups from the page",
+    description: "Independent SaaS analytics website concept that introduces account risk and previews the product workspace before sign-up.",
+    outcome: "Demo · product sign-up flow",
     cta: "View live site",
     href: "https://fernway-website.vercel.app/",
     date: "2026",
@@ -70,8 +71,8 @@ const projects: Project[] = [
   {
     title: "Forkfast",
     titleFont: "'Bricolage Grotesque', system-ui, sans-serif",
-    description: "A burger delivery brand needed appetite to survive the screen. Product photography at full size, ratings beside the hero, and a one-step order button keep the path to checkout short.",
-    outcome: "More direct orders",
+    description: "Independent restaurant website concept with prominent product imagery, rating UI and a simulated ordering flow.",
+    outcome: "Demo · ordering interface",
     cta: "View live site",
     href: "https://forkfast-aqr7.vercel.app/",
     date: "2026",
@@ -82,8 +83,8 @@ const projects: Project[] = [
   {
     title: "Hearth & Loom",
     titleFont: "'Lora', Georgia, serif",
-    description: "An interior studio needed a portfolio that felt like its rooms. Large photography, a warm quiet palette, and a short route to the studio make the work easy to trust and to enquire about.",
-    outcome: "Stronger project enquiries",
+    description: "Independent interior design website concept using large photography, a warm palette and an enquiry interface.",
+    outcome: "Demo · project enquiry flow",
     cta: "View live site",
     href: "https://hearth-loom-site.vercel.app/",
     date: "2026",
@@ -476,16 +477,16 @@ const HERO_PARALLAX = { copy: 84, fadeStart: 0.45 };
 /** The three beats of working together, shown beside the closing call to action. */
 const closingSteps = [
   {
-    title: "You send the email",
-    body: "What the site is now, and what it should be doing.",
+    title: "Tell me what you need",
+    body: "Share your brief, existing site or design, and the goal of the project.",
   },
   {
     title: "I reply with a plan",
-    body: "Where it loses people, and the first change I'd make.",
+    body: "I’ll suggest a practical scope and next step; we agree on price and timing first.",
   },
   {
     title: "We start on the first fix",
-    body: "A short first job, measured by enquiries rather than visits.",
+    body: "Start with a clearly scoped task, test it together, and decide what comes next.",
   },
 ];
 
@@ -577,7 +578,7 @@ function WorkStatic() {
         <figure className="work-static__item" key={project.title}>
           <img src={project.image} alt={`${project.title} — ${project.category}`} loading="lazy" />
           <figcaption>
-            <span>{project.category} · {project.date}</span>
+            <span>Concept demo · {project.category} · {project.date}</span>
             <strong style={{ fontFamily: project.titleFont }}>{project.title}</strong>
             {project.href && (
               <a href={project.href} target="_blank" rel="noopener noreferrer">
@@ -659,7 +660,7 @@ function WorkStage({ reducedMotion }: { reducedMotion: boolean }) {
             >
               <div className="work-info__title">
                 <p className="work-info__eyebrow">
-                  {activeProject.category} · {activeProject.date}
+                  Concept demo · {activeProject.category} · {activeProject.date}
                 </p>
                 <h3 style={{ fontFamily: activeProject.titleFont }}>{activeProject.title}</h3>
               </div>
@@ -804,7 +805,7 @@ export default function Home() {
             ))}
           </motion.nav>
           <motion.a
-            href="mailto:gracefulandrei@gmail.com"
+            href="#contact"
             className="header-cta"
             initial={reducedMotion ? false : "hidden"}
             animate="show"
@@ -813,7 +814,7 @@ export default function Home() {
             whileTap={reducedMotion ? undefined : { scale: 0.96 }}
             transition={{ type: "spring", stiffness: 420, damping: 22 }}
           >
-            Start a conversation
+            Discuss a project
           </motion.a>
           <motion.button
             type="button"
@@ -861,8 +862,8 @@ export default function Home() {
                     {item.label}
                   </motion.a>
                 ))}
-                <motion.a href="mailto:gracefulandrei@gmail.com" onClick={closeNav} variants={mobileLinkIn}>
-                  Start a conversation
+                <motion.a href="#contact" onClick={closeNav} variants={mobileLinkIn}>
+                  Discuss a project
                 </motion.a>
               </motion.nav>
             </motion.div>
@@ -904,9 +905,9 @@ export default function Home() {
               >
                 <motion.a
                   className="hero-action hero-action--primary"
-                  href="mailto:gracefulandrei@gmail.com"
+                  href="#contact"
                   variants={buttonIn}
-                >Start a conversation</motion.a>
+                >Discuss a project</motion.a>
                 <motion.a
                   className="hero-action hero-action--secondary"
                   href="#projects"
@@ -921,7 +922,7 @@ export default function Home() {
               variants={heroSideReveal}
             >
               <motion.p className="opening-statement" variants={heroSideLine}>
-                Fast, accessible sites that make a good first impression in seconds, then turn that visit into an enquiry, a booking or a sale.
+                I build custom React websites, landing pages and frontend fixes for small businesses, startups and agencies. Remote from the Philippines.
               </motion.p>
               <motion.div className="hero-socials" variants={heroSideLine}>
                 <a href="mailto:gracefulandrei@gmail.com" aria-label="Email"><Mail size={18} /></a>
@@ -967,7 +968,7 @@ export default function Home() {
                     className="questions-sub"
                     style={slabStill ? undefined : { opacity: subOpacity, y: subY }}
                   >
-                    Every screen is a salesperson. I design the path from first impression to enquiry, remove the friction that loses customers, and treat speed as a business metric — more qualified leads, fewer abandoned visits, and a site your team can run without calling a developer.
+                    A good website makes it easy for visitors to understand your offer and take the next step. I focus on clear layouts, responsive design and accessible interfaces.
                   </motion.p>
                 </div>
               </div>
@@ -988,7 +989,7 @@ export default function Home() {
               style={reducedMotion || isMobile ? undefined : { y: approachDrift }}
             >
               <RevealTitle
-                text="Most websites don't have a traffic problem. They have a conversion problem."
+                text="Make the next step easy for your customers."
                 reducedMotion={!!reducedMotion}
               />
               <motion.p
@@ -997,13 +998,13 @@ export default function Home() {
                 viewport={{ once: true, margin: "0px 0px -10% 0px" }}
                 variants={heroSideLine}
               >
-                I find where visitors hesitate, remove the friction, and build the shortest path to the action that matters — a call, a booking, or a quote request.
+                From an existing design to a working landing page, a custom business site or a targeted frontend fix. We agree on the deliverables before work starts.
               </motion.p>
             </motion.div>
             <RevealGroup className="principle-list" reducedMotion={!!reducedMotion} variants={groupStagger}>
               <motion.div className="principle" variants={principleIn}>
                 <h3>Find the leak</h3>
-                <p>Where visitors drop off, and what stops them from acting.</p>
+                <p>Review your brief or existing site and agree on what needs to change.</p>
               </motion.div>
               <motion.div className="principle" variants={principleIn}>
                 <h3>Build the shortest path</h3>
@@ -1011,14 +1012,14 @@ export default function Home() {
               </motion.div>
               <motion.div className="principle" variants={principleIn}>
                 <h3>Measure what matters</h3>
-                <p>Enquiries, bookings, and quote requests — not just visits.</p>
+                <p>Test the agreed flow on mobile and desktop and verify the deliverables.</p>
               </motion.div>
             </RevealGroup>
           </div>
         </section>
 
         <section id="projects" className="projects-section">
-          <h2 className="sr-only">Latest work</h2>
+          <h2 className="sr-only">Independent concept projects</h2>
           <WorkShowcase reducedMotion={!!reducedMotion} isMobile={!!isMobile} />
         </section>
 
@@ -1030,7 +1031,7 @@ export default function Home() {
             >
               <RevealTitle
                 id="closing-title"
-                text="Need more calls, bookings or quote requests?"
+                text="Have a website or frontend project?"
                 reducedMotion={!!reducedMotion}
               />
               <motion.p
@@ -1040,7 +1041,7 @@ export default function Home() {
                 viewport={{ once: true, margin: "0px 0px -10% 0px" }}
                 variants={heroSideLine}
               >
-                Tell me what you want it to do — get calls, bookings or quote requests — and I'll reply with what I'd change first.
+                Tell me what you need. I can build a landing page or small business site, turn designs into React, or fix an existing interface.
               </motion.p>
               <motion.div
                 className="hero-actions"
@@ -1051,15 +1052,16 @@ export default function Home() {
               >
                 <motion.a
                   className="hero-action hero-action--primary"
-                  href="mailto:gracefulandrei@gmail.com?subject=Project%20enquiry"
+                  href="#inquiry"
                   variants={buttonIn}
                 >
-                  Start a conversation
+                  Write a project brief
                 </motion.a>
                 <motion.a className="hero-action hero-action--secondary" href="#projects" variants={buttonIn}>
                   See projects
                 </motion.a>
               </motion.div>
+              <ProjectInquiry />
             </motion.div>
             <RevealGroup className="closing-steps" reducedMotion={!!reducedMotion} variants={groupStagger}>
               {closingSteps.map((step, index) => (
@@ -1111,6 +1113,7 @@ export default function Home() {
                 <li><a href="https://www.linkedin.com/in/andrei-gamarcha-b02017390" rel="noopener noreferrer" target="_blank" aria-label="LinkedIn"><Linkedin size={18} /></a></li>
                 <li><a href="https://x.com/andrei_gracie" rel="noopener noreferrer" target="_blank" aria-label="X"><Twitter size={18} /></a></li>
                 <li><a href="/rss.xml" aria-label="RSS"><Rss size={18} /></a></li>
+                <li><a href="https://contra.com/andrei_grace_uo5sbzn6/work" rel="noopener noreferrer" target="_blank">Contra</a></li>
               </ul>
             </motion.nav>
           </RevealGroup>
