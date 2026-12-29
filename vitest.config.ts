@@ -4,6 +4,6 @@ export default defineConfig({
   root: ".",
   test: {
     environment: "node",
-    include: ["server/**/*.test.ts"],
+    include: ["server/**/*.test.ts", "client/src/lib/**/*.test.ts"],
   },
 });
